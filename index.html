@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de Cosméticos</title>
+<meta name="description" content="Catálogo de cosméticos: labios, ojos, rostro y cuidado de la piel. Pide por WhatsApp.">
+<meta name="theme-color" content="#f7ede8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#fbf5f2; --papel:#ffffff; --crema:#f7ede8;
+  --rosa:#b5677d; --rosa-osc:#8e4a5f; --rosa-claro:#f3dde3;
+  --oro:#b8955a; --tinta:#3d2c31; --suave:#8a7479;
+  --wa:#1fa855; --borde:#efe2dd;
+  --radio:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Quicksand",system-ui,sans-serif;background:var(--fondo);color:var(--tinta);min-height:100vh}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+/* ---------- Encabezado ---------- */
+header{
+  text-align:center;padding:42px 16px 26px;
+  background:
+    radial-gradient(circle at 15% 20%, #f3dde3 0 90px, transparent 91px),
+    radial-gradient(circle at 88% 70%, #f6e7d4 0 70px, transparent 71px),
+    var(--crema);
+  border-bottom:1px solid var(--borde);position:relative;overflow:hidden
+}
+.kicker{font-weight:600;letter-spacing:.42em;text-transform:uppercase;font-size:.78rem;color:var(--oro);padding-left:.42em}
+h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(3.4rem,13vw,5.4rem);line-height:1;color:var(--rosa-osc);margin:6px 0 4px}
+.adorno{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--oro);margin:6px 0 12px}
+.adorno::before,.adorno::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--oro))}
+.adorno::after{transform:scaleX(-1)}
+.sub{color:var(--suave);font-size:.95rem;max-width:30ch;margin:0 auto}
+
+/* ---------- Filtros ---------- */
+nav{position:sticky;top:0;z-index:5;background:rgba(251,245,242,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--borde)}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;max-width:1100px;margin:0 auto}
+.filtros::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 16px;border-radius:999px;border:1px solid var(--borde);background:var(--papel);font-weight:600;font-size:.9rem;color:var(--suave);transition:.2s}
+.chip[aria-pressed="true"]{background:var(--rosa);border-color:var(--rosa);color:#fff}
+
+/* ---------- Rejilla ---------- */
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}}
+.card{background:var(--papel);border-radius:var(--radio);overflow:hidden;box-shadow:0 2px 14px rgba(142,74,95,.08);display:flex;flex-direction:column;border:1px solid var(--borde)}
+.card.agotado .fotos{filter:grayscale(.85) opacity(.7)}
+
+.fotos{position:relative;aspect-ratio:4/5;background:var(--crema)}
+.fotos{overflow:hidden}
+.carrusel{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.carrusel::-webkit-scrollbar{display:none}
+.carrusel img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.carrusel img.completa{object-fit:contain;padding:10px}
+.puntos{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.puntos i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 2px rgba(0,0,0,.3);transition:.2s}
+.puntos i.on{background:#fff;width:16px;border-radius:3px}
+.sinfoto{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--rosa);text-align:center;padding:12px}
+.sinfoto b{font-family:"Great Vibes",cursive;font-weight:400;font-size:2.6rem;line-height:1}
+.sinfoto span{font-size:.78rem;color:var(--suave);font-weight:600}
+.etiqueta{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:700;background:#fff;color:var(--rosa-osc);box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.etiqueta.out{background:var(--tinta);color:#fff}
+
+.info{padding:12px 12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.marca{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);font-weight:700;min-height:1em}
+.nombre{font-weight:700;font-size:1rem;line-height:1.2}
+.desc{font-size:.82rem;color:var(--suave);line-height:1.35}
+.pie{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:10px}
+.precio{font-size:1.3rem;font-weight:700;color:var(--rosa-osc)}
+.pedir{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 8px;border-radius:12px;background:var(--wa);color:#fff;font-weight:700;font-size:.9rem;text-decoration:none;transition:.15s}
+.pedir:active{transform:scale(.97)}
+.pedir svg{width:18px;height:18px;flex:none}
+.pedir[aria-disabled="true"]{background:#d9cfcf;color:#8a7d7f;pointer-events:none}
+
+.vacio,.cargando{text-align:center;color:var(--suave);padding:40px 0}
+
+/* ---------- Visor de fotos ---------- */
+.visor{position:fixed;inset:0;z-index:20;background:rgba(30,18,22,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.visor.abierto{display:flex}
+.visor img{max-height:88vh;border-radius:12px}
+.visor button{position:absolute;top:14px;right:16px;color:#fff;font-size:2rem;line-height:1;width:44px;height:44px}
+
+footer{text-align:center;padding:26px 16px 40px;color:var(--suave);font-size:.85rem;border-top:1px solid var(--borde);background:var(--crema)}
+footer a{color:var(--rosa-osc);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <p class="kicker">Catálogo de</p>
+  <h1>Cosméticos</h1>
+  <div class="adorno">✦</div>
+  <p class="sub">Elige tu producto y pídelo directo por WhatsApp</p>
+</header>
+
+<nav><div class="filtros" id="filtros"></div></nav>
+
+<main>
+  <div class="grid" id="grid"><p class="cargando">Cargando productos…</p></div>
+</main>
+
+<footer>
+  ¿Dudas? Escríbenos por <a id="waFooter" href="#" target="_blank" rel="noopener">WhatsApp</a>
+</footer>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto del producto">
+  <button id="cerrarVisor" aria-label="Cerrar">×</button>
+  <img id="visorImg" alt="">
+</div>
+
+<script>
+/* =============================================================
+   CONFIGURACIÓN — sólo cambia estas líneas
+   ============================================================= */
+const CONFIG = {
+  // Número con lada de país (52 = México), sin espacios ni signos
+  whatsapp: "525613636548",
+
+  // Pega aquí el enlace CSV de Google Sheets
+  // (Archivo → Compartir → Publicar en la Web → hoja "Productos" → CSV).
+  // Mientras esté vacío, la página usa la lista de respaldo de abajo.
+  sheetCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQpypOSZ95N-O_sNcpKZc_XIoz8f1ATRzJie0mGlsm6TLzjDO3nAeL894krTOP8FQ/pub?gid=1418982520&single=true&output=csv",
+
+  // Carpeta donde están las fotos dentro del repo
+  carpetaFotos: "fotos/",
+
+  // Mensaje que se manda por WhatsApp. {nombre} y {precio} se reemplazan solos.
+  mensaje: "Hola 😊 me interesa: {nombre} ({precio}). ¿Está disponible?"
+};
+
+/* Lista de respaldo (se usa si el Sheet no carga) */
+const RESPALDO = [
+ {
+  "id": 1,
+  "nombre": "Villanas",
+  "marca": "Disney Villains",
+  "categoria": "Labios",
+  "descripcion": "Labial líquido mate de larga duración, 4 g",
+  "precio": 100,
+  "existencia": 2,
+  "fotos": [
+   "villanas-1.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 2,
+  "nombre": "Serum Revlon",
+  "marca": "Revlon",
+  "categoria": "Cuidado de la piel",
+  "descripcion": "Sérum facial",
+  "precio": 300,
+  "existencia": 2,
+  "fotos": [
+   "serum-revlon-1.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 3,
+  "nombre": "Paquete Carbón Activado",
+  "marca": "Yaab",
+  "categoria": "Cuidado de la piel",
+  "descripcion": "Mascarilla negra Bamboo Charcoal",
+  "precio": 20,
+  "existencia": 10,
+  "fotos": [
+   "paquete-carbon-activado-1.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 4,
+  "nombre": "Ácido Hialurónico",
+  "marca": "Republic Cosmetics",
+  "categoria": "Cuidado de la piel",
+  "descripcion": "Supreme Oro 24K + ácido hialurónico, 30 ml",
+  "precio": 160,
+  "existencia": 2,
+  "fotos": [
+   "acido-hialuronico-1.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 5,
+  "nombre": "Lip Patch",
+  "marca": "Yaab",
+  "categoria": "Labios",
+  "descripcion": "Parche de colágeno para labios",
+  "precio": 20,
+  "existencia": 5,
+  "fotos": [
+   "lip-patch-1.jpg",
+   "lip-patch-2.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 6,
+  "nombre": "Reese's Bálsamo",
+  "marca": "Reese's",
+  "categoria": "Labios",
+  "descripcion": "Bálsamo labial de chocolate y crema de cacahuate",
+  "precio": 50,
+  "existencia": 5,
+  "fotos": [
+   "reese-s-balsamo-1.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 7,
+  "nombre": "Polvo Traslúcido",
+  "marca": "Yuya",
+  "categoria": "Rostro",
+  "descripcion": "",
+  "precio": 220,
+  "existencia": 1,
+  "fotos": [
+   "polvo-traslucido-1.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 8,
+  "nombre": "Fijador de Maquillaje",
+  "marca": "Yuya",
+  "categoria": "Rostro",
+  "descripcion": "Spray fijador",
+  "precio": 200,
+  "existencia": 2,
+  "fotos": [
+   "fijador-de-maquillaje-1.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 9,
+  "nombre": "Primer de ojos",
+  "marca": "Yuya",
+  "categoria": "Ojos",
+  "descripcion": "Intensifica el color de tus sombras",
+  "precio": 180,
+  "existencia": 2,
+  "fotos": [
+   "primer-de-ojos-1.jpg",
+   "primer-de-ojos-2.jpg",
+   "primer-de-ojos-3.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 10,
+  "nombre": "Gel de ceja",
+  "marca": "Yuya",
+  "categoria": "Ojos",
+  "descripcion": "",
+  "precio": 180,
+  "existencia": 3,
+  "fotos": [
+   "gel-de-ceja-1.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 11,
+  "nombre": "Paleta Metamorfosis",
+  "marca": "Yuya",
+  "categoria": "Ojos",
+  "descripcion": "Paleta de sombras",
+  "precio": 400,
+  "existencia": 3,
+  "fotos": [
+   "paleta-metamorfosis-1.jpg",
+   "paleta-metamorfosis-2.jpg",
+   "paleta-metamorfosis-3.jpg",
+   "paleta-metamorfosis-4.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 12,
+  "nombre": "Máscara de pestañas",
+  "marca": "Yuya",
+  "categoria": "Ojos",
+  "descripcion": "",
+  "precio": 180,
+  "existencia": 8,
+  "fotos": [
+   "mascara-de-pestanas-1.jpg",
+   "mascara-de-pestanas-2.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 13,
+  "nombre": "Velvet mini",
+  "marca": "Yuya",
+  "categoria": "Labios",
+  "descripcion": "",
+  "precio": 100,
+  "existencia": 6,
+  "fotos": [
+   "velvet-mini-1.jpg",
+   "velvet-mini-2.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 15,
+  "nombre": "Yuya Rojos",
+  "marca": "Yuya",
+  "categoria": "Labios",
+  "descripcion": "Labiales líquidos en tonos rojos",
+  "precio": 125,
+  "existencia": 4,
+  "fotos": [
+   "yuya-rojos-1.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 16,
+  "nombre": "Colores Nude",
+  "marca": "Yuya",
+  "categoria": "Labios",
+  "descripcion": "Labiales líquidos mate en tonos nude",
+  "precio": 110,
+  "existencia": 7,
+  "fotos": [
+   "colores-nude-1.jpg"
+  ],
+  "visible": "SI"
+ },
+ {
+  "id": 17,
+  "nombre": "Hershey's",
+  "marca": "Hershey's",
+  "categoria": "Labios",
+  "descripcion": "Labial líquido",
+  "precio": 110,
+  "existencia": 4,
+  "fotos": [
+   "hershey-s-1.jpg"
+  ],
+  "visible": "SI"
+ }
+];
+
+/* ============================================================= */
+
+const ORDEN_CATEGORIAS = ["Labios","Ojos","Rostro","Cuidado de la piel"];
+const $ = s => document.querySelector(s);
+const pesos = n => "$" + Number(n).toLocaleString("es-MX");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iconoWA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.6-.4z"/></svg>';
+
+/* --- Lector de CSV (soporta comas y comillas dentro de los textos) --- */
+function leerCSV(texto){
+  const filas=[]; let fila=[], campo="", comillas=false;
+  for(let i=0;i<texto.length;i++){
+    const c=texto[i];
+    if(comillas){
+      if(c==='"'){ if(texto[i+1]==='"'){campo+='"';i++;} else comillas=false; }
+      else campo+=c;
+    } else if(c==='"') comillas=true;
+    else if(c===','){fila.push(campo);campo="";}
+    else if(c==='\n'||c==='\r'){
+      if(c==='\r'&&texto[i+1]==='\n') i++;
+      fila.push(campo);filas.push(fila);fila=[];campo="";
+    } else campo+=c;
+  }
+  if(campo||fila.length){fila.push(campo);filas.push(fila);}
+  const enc=filas.shift().map(h=>h.trim().toLowerCase());
+  return filas.filter(f=>f.some(v=>v.trim())).map(f=>Object.fromEntries(enc.map((h,i)=>[h,(f[i]??"").trim()])));
+}
+
+function normalizar(p){
+  const num = v => Number(String(v).replace(/[^0-9.]/g,"")) || 0;
+  return {
+    id: p.id, nombre: p.nombre, marca: p.marca || "", categoria: p.categoria || "Otros",
+    descripcion: p.descripcion || "", precio: num(p.precio),
+    existencia: String(p.existencia).trim()==="" ? 99 : num(p.existencia),
+    fotos: (Array.isArray(p.fotos) ? p.fotos : String(p.fotos||"").split(",")).map(s=>s.trim()).filter(Boolean),
+    visible: !/^no$/i.test(String(p.visible ?? "SI").trim())
+  };
+}
+
+async function cargar(){
+  if(CONFIG.sheetCSV){
+    try{
+      const r = await fetch(CONFIG.sheetCSV + (CONFIG.sheetCSV.includes("?")?"&":"?") + "t=" + Date.now());
+      if(!r.ok) throw new Error(r.status);
+      const datos = leerCSV(await r.text());
+      if(datos.length) return datos.map(normalizar);
+    }catch(e){ console.warn("No se pudo leer el Sheet, uso la lista de respaldo:", e); }
+  }
+  return RESPALDO.map(normalizar);
+}
+
+let productos=[], filtro="Todos";
+
+function pintarFiltros(){
+  const presentes=[...new Set(productos.map(p=>p.categoria))];
+  const cats=["Todos",...ORDEN_CATEGORIAS.filter(c=>presentes.includes(c)),...presentes.filter(c=>!ORDEN_CATEGORIAS.includes(c))];
+  $("#filtros").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===filtro}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+}
+
+function linkWA(p){
+  const txt=CONFIG.mensaje.replace("{nombre}",p.nombre).replace("{precio}",pesos(p.precio));
+  return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
+}
+
+function tarjeta(p){
+  const agotado=p.existencia<=0, ultimas=!agotado&&p.existencia<=2;
+  const fotos=p.fotos.length
+    ? `<div class="carrusel">${p.fotos.map((f,i)=>`<img src="${esc(CONFIG.carpetaFotos+f)}" alt="${esc(p.nombre)} ${i+1}" loading="lazy">`).join("")}</div>
+       ${p.fotos.length>1?`<div class="puntos">${p.fotos.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}`
+    : `<div class="sinfoto"><b>${esc(p.nombre.charAt(0))}</b><span>Foto próximamente</span></div>`;
+  return `<article class="card${agotado?" agotado":""}">
+    <div class="fotos">${fotos}
+      ${agotado?'<span class="etiqueta out">Agotado</span>':ultimas?'<span class="etiqueta">Últimas piezas</span>':""}
+    </div>
+    <div class="info">
+      <div class="marca">${esc(p.marca)}</div>
+      <h2 class="nombre">${esc(p.nombre)}</h2>
+      ${p.descripcion?`<p class="desc">${esc(p.descripcion)}</p>`:""}
+      <div class="pie">
+        <div class="precio">${pesos(p.precio)}</div>
+        <a class="pedir" href="${agotado?"#":linkWA(p)}" target="_blank" rel="noopener" ${agotado?'aria-disabled="true"':""}>${iconoWA}${agotado?"Agotado":"Pedir"}</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function pintar(){
+  const lista=productos.filter(p=>p.visible&&(filtro==="Todos"||p.categoria===filtro));
+  $("#grid").innerHTML=lista.length?lista.map(tarjeta).join(""):'<p class="vacio">No hay productos en esta categoría.</p>';
+  // Fotos muy altas o muy anchas se muestran completas en lugar de recortarse
+  document.querySelectorAll(".carrusel img").forEach(img=>{
+    const ajustar=()=>{ const r=img.naturalWidth/img.naturalHeight; if(r<0.6||r>1.1) img.classList.add("completa"); };
+    img.complete&&img.naturalWidth ? ajustar() : img.addEventListener("load",ajustar,{once:true});
+  });
+  document.querySelectorAll(".carrusel").forEach(c=>{
+    const puntos=c.parentElement.querySelectorAll(".puntos i");
+    if(!puntos.length) return;
+    c.addEventListener("scroll",()=>{
+      const i=Math.round(c.scrollLeft/c.clientWidth);
+      puntos.forEach((p,k)=>p.classList.toggle("on",k===i));
+    },{passive:true});
+  });
+}
+
+$("#filtros").addEventListener("click",e=>{
+  const b=e.target.closest(".chip"); if(!b) return;
+  filtro=b.dataset.cat; pintarFiltros(); pintar();
+});
+$("#grid").addEventListener("click",e=>{
+  const img=e.target.closest(".carrusel img"); if(!img) return;
+  $("#visorImg").src=img.src; $("#visorImg").alt=img.alt; $("#visor").classList.add("abierto");
+});
+$("#visor").addEventListener("click",e=>{ if(e.target.id!=="visorImg") $("#visor").classList.remove("abierto"); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("#visor").classList.remove("abierto"); });
+$("#waFooter").href=`https://wa.me/${CONFIG.whatsapp}`;
+
+cargar().then(d=>{ productos=d; pintarFiltros(); pintar(); });
+</script>
+</body>
+</html>
